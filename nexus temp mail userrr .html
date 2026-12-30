@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>NEXUS TEMP MAIL</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #0a0a0a;
+            min-height: 100vh;
+            color: #fff;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(0,255,136,0.03) 0%, transparent 50%),
+                radial-gradient(circle at 80% 50%, rgba(0,204,255,0.03) 0%, transparent 50%);
+            z-index: -1;
+        }
+
+        .container { max-width: 800px; margin: 0 auto; padding: 24px; }
+
+        /* ===== HEADER ===== */
+        .header {
+            background: linear-gradient(135deg, #00ff88, #00ccff);
+            padding: 20px 28px;
+            border-radius: 20px;
+            margin-bottom: 28px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            box-shadow: 0 0 40px rgba(0,255,136,0.2);
+        }
+
+        .header h1 {
+            color: #0a0a0a;
+            font-size: 24px;
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* ===== SOCIAL BANNER ===== */
+        .social-banner {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .social-banner a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 28px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.3s;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .social-banner a:hover { transform: translateY(-3px) scale(1.02); }
+        .social-banner .youtube { background: rgba(255,0,0,0.15); color: #ff0000; border-color: rgba(255,0,0,0.3); }
+        .social-banner .youtube:hover { background: rgba(255,0,0,0.25); box-shadow: 0 0 30px rgba(255,0,0,0.2); }
+        .social-banner .whatsapp { background: rgba(37,211,102,0.15); color: #25D366; border-color: rgba(37,211,102,0.3); }
+        .social-banner .whatsapp:hover { background: rgba(37,211,102,0.25); box-shadow: 0 0 30px rgba(37,211,102,0.2); }
+
+        /* ===== REGISTER CARD ===== */
+        .card {
+            background: rgba(20,20,40,0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 24px;
+            padding: 25px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(0,255,136,0.15);
+            transition: all 0.3s;
+        }
+
+        .card:hover { border-color: #00ff88; transform: translateY(-3px); box-shadow: 0 10px 30px rgba(0,255,136,0.1); }
+
+        .card h2 { color: #00ff88; margin-bottom: 20px; font-size: 20px; }
+
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; margin-bottom: 8px; color: rgba(255,255,255,0.6); font-size: 13px; font-weight: 600; }
+        .form-group input {
+            width: 100%;
+            padding: 14px 18px;
+            background: rgba(0,0,0,0.4);
+            border: 1px solid rgba(0,255,136,0.2);
+            border-radius: 12px;
+            color: #fff;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+        .form-group input:focus { outline: none; border-color: #00ff88; box-shadow: 0 0 20px rgba(0,255,136,0.1); }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #00ff88, #00ccff);
+            border: none;
+            padding: 14px;
+            border-radius: 12px;
+            color: #0a0a0a;
+            font-weight: 700;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s;
+        }
+        .btn-primary:hover { transform: scale(1.02); box-shadow: 0 5px 25px rgba(0,255,136,0.3); }
+
+        /* ===== EMAIL DISPLAY ===== */
+        .email-group {
+            display: flex;
+            gap: 10px;
+            margin: 15px 0;
+        }
+
+        .email-input {
+            flex: 1;
+            padding: 14px 18px;
+            background: rgba(0,0,0,0.4);
+            border: 1px solid rgba(0,255,136,0.2);
+            border-radius: 12px;
+            color: #00ff88;
+            font-size: 16px;
+            font-family: monospace;
+        }
+
+        .btn-sm {
+            padding: 14px 20px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #00ff88, #00ccff);
+            color: #0a0a0a;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.3s;
+        }
+        .btn-sm:hover { transform: scale(1.05); }
+
+        /* ===== INBOX ===== */
+        .inbox-item {
+            padding: 15px;
+            background: rgba(255,255,255,0.03);
+            border-radius: 12px;
+            margin-bottom: 10px;
+            border: 1px solid rgba(0,255,136,0.05);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .inbox-item:hover { background: rgba(0,255,136,0.05); border-color: rgba(0,255,136,0.2); }
+
+        .inbox-item .subject { font-weight: 600; color: #00ff88; }
+        .inbox-item .from { color: #888; font-size: 13px; }
+        .inbox-item .date { color: #666; font-size: 11px; float: right; }
+
+        /* ===== STATUS ===== */
+        .status-msg {
+            padding: 12px;
+            border-radius: 12px;
+            margin-top: 10px;
+            font-size: 13px;
+            display: none;
+        }
+        .status-msg.success { background: rgba(0,255,136,0.1); color: #00ff88; border: 1px solid rgba(0,255,136,0.2); display: block; }
+        .status-msg.error { background: rgba(255,0,64,0.1); color: #ff0040; border: 1px solid rgba(255,0,64,0.2); display: block; }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            text-align: center;
+            margin-top: 28px;
+            padding: 20px;
+            border-top: 1px solid rgba(0,255,136,0.1);
+            color: rgba(255,255,255,0.3);
+            font-size: 13px;
+        }
+        .footer strong {
+            background: linear-gradient(135deg, #00ff88, #00ccff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        @media (max-width: 600px) {
+            .container { padding: 16px; }
+            .email-group { flex-direction: column; }
+            .social-banner a { padding: 8px 16px; font-size: 12px; }
+            .header h1 { font-size: 18px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1><i class="fas fa-envelope"></i> NEXUS TEMP MAIL</h1>
+        <span style="background: rgba(0,0,0,0.2); padding: 5px 15px; border-radius: 20px; font-size: 12px; font-weight: 600; color: #0a0a0a;">⚡ PREMIUM</span>
+    </div>
+
+    <!-- Social Banner -->
+    <div class="social-banner">
+        <a href="https://youtube.com/@Developeradi-5" target="_blank" class="youtube">
+            <i class="fab fa-youtube"></i> SUBSCRIBE
+        </a>
+        <a href="https://chat.whatsapp.com/JOIN-GROUP-LINK" target="_blank" class="whatsapp">
+            <i class="fab fa-whatsapp"></i> WHATSAPP GROUP
+        </a>
+    </div>
+
+    <!-- Register Card -->
+    <div class="card" id="registerCard">
+        <h2><i class="fas fa-user-plus"></i> Register</h2>
+        <div class="form-group">
+            <label>Your Name</label>
+            <input type="text" id="userName" placeholder="Enter your name..." maxlength="30">
+        </div>
+        <button class="btn-primary" onclick="registerUser()">
+            <i class="fas fa-check-circle"></i> Register & Get Email
+        </button>
+        <div id="registerStatus" class="status-msg"></div>
+    </div>
+
+    <!-- Email Card -->
+    <div class="card" id="emailCard" style="display:none;">
+        <h2><i class="fas fa-at"></i> Your Temporary Email</h2>
+        <div class="email-group">
+            <input type="text" id="emailInput" class="email-input" readonly>
+            <button class="btn-sm" onclick="copyEmail()"><i class="fas fa-copy"></i></button>
+            <button class="btn-sm" onclick="generateNewEmail()" style="background: linear-gradient(135deg, #ff0040, #ff4400); color:#fff;"><i class="fas fa-sync"></i></button>
+        </div>
+        <button class="btn-primary" onclick="refreshInbox()" style="margin-top:5px;"><i class="fas fa-sync-alt"></i> Refresh Inbox</button>
+    </div>
+
+    <!-- Inbox -->
+    <div class="card" id="inboxCard" style="display:none;">
+        <h2><i class="fas fa-inbox"></i> Inbox</h2>
+        <div id="inboxList"><p style="color:#666;">No messages yet. Share your email!</p></div>
+    </div>
+
+    <!-- Message Detail -->
+    <div class="card" id="messageDetail" style="display:none;">
+        <h2 id="msgSubject" style="color:#00ccff;"></h2>
+        <p><strong>From:</strong> <span id="msgFrom"></span></p>
+        <p><strong>Date:</strong> <span id="msgDate"></span></p>
+        <hr style="border-color:rgba(0,255,136,0.1);">
+        <div id="msgBody" style="margin-top:15px; color:#ccc; line-height:1.8;"></div>
+        <button class="btn-sm" onclick="closeMessage()" style="margin-top:15px; background:#333;">Close</button>
+    </div>
+
+    <div class="footer">
+        <i class="fas fa-code"></i> Developed by <strong>ADITYA</strong>
+    </div>
+</div>
+
+<!-- Firebase SDK -->
+<script type="importmap">
+{
+    "imports": {
+        "firebase/app": "https://www.gstatic.com/firebasejs/12.15.0/firebase-app.js",
+        "firebase/database": "https://www.gstatic.com/firebasejs/12.15.0/firebase-database.js"
+    }
+}
+</script>
+
+<script type="module">
+    import { initializeApp } from "firebase/app";
+    import { getDatabase, ref, set, push, onValue, get } from "firebase/database";
+
+    const firebaseConfig = {
+        apiKey: "AIzaSyA6bXT7kdptEISxGgxTuWaWNGb9QGDM098",
+        authDomain: "website-by-aditya-das.firebaseapp.com",
+        databaseURL: "https://website-by-aditya-das-default-rtdb.firebaseio.com",
+        projectId: "website-by-aditya-das",
+        storageBucket: "website-by-aditya-das.firebasestorage.app",
+        messagingSenderId: "507483391714",
+        appId: "1:507483391714:web:60539a7ad704eada4380bb",
+        measurementId: "G-XS4JK9R1WK"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+
+    const domains = ['1secmail.com', '1secmail.org', 'wwjmp.com', 'esiix.com'];
+    let currentEmail = '';
+    let currentUser = '';
+    let inboxMessages = [];
+    let refreshInterval = null;
+
+    // ===== REGISTER USER =====
+    window.registerUser = async function() {
+        const name = document.getElementById('userName').value.trim();
+        if (!name) {
+            showStatus('registerStatus', '❌ Please enter your name!', 'error');
+            return;
+        }
+
+        const email = generateEmail();
+        currentEmail = email;
+        currentUser = name;
+
+        // Save to Firebase
+        try {
+            await push(ref(db, 'users'), {
+                name: name,
+                email: email,
+                timestamp: Date.now()
+            });
+
+            document.getElementById('registerCard').style.display = 'none';
+            document.getElementById('emailCard').style.display = 'block';
+            document.getElementById('inboxCard').style.display = 'block';
+            document.getElementById('emailInput').value = email;
+
+            showStatus('registerStatus', '✅ Registered successfully!', 'success');
+            localStorage.setItem('nexus_user', JSON.stringify({ name, email }));
+            fetchInbox(email);
+
+            if (refreshInterval) clearInterval(refreshInterval);
+            refreshInterval = setInterval(() => fetchInbox(email), 15000);
+        } catch(e) {
+            showStatus('registerStatus', '❌ Registration failed!', 'error');
+        }
+    };
+
+    // ===== GENERATE EMAIL =====
+    function generateEmail() {
+        const prefixes = ['spark', 'rocket', 'aeram', 'user', 'gen', 'mail', 'temp', 'quick', 'fast', 'new', 'nexus', 'shadow', 'prime', 'elite'];
+        const suffixes = ['box', 'hub', 'gen', 'mail', 'user', 'spot', 'flow', 'link', 'drop', 'inbox', 'core', 'wave', 'star'];
+        const num = Math.floor(Math.random() * 9000) + 1000;
+        const username = prefixes[Math.floor(Math.random() * prefixes.length)] +
+                         suffixes[Math.floor(Math.random() * suffixes.length)] +
+                         num;
+        const domain = domains[Math.floor(Math.random() * domains.length)];
+        return `${username}@${domain}`;
+    }
+
+    window.generateNewEmail = function() {
+        const newEmail = generateEmail();
+        currentEmail = newEmail;
+        document.getElementById('emailInput').value = newEmail;
+        // Update Firebase
+        if (currentUser) {
+            const userRef = ref(db, 'users');
+            get(userRef).then(snap => {
+                const data = snap.val();
+                if (data) {
+                    const entries = Object.entries(data);
+                    for (let [key, val] of entries) {
+                        if (val.name === currentUser) {
+                            set(ref(db, `users/${key}/email`), newEmail);
+                            break;
+                        }
+                    }
+                }
+            });
+        }
+        fetchInbox(newEmail);
+    };
+
+    window.copyEmail = function() {
+        const email = document.getElementById('emailInput').value;
+        navigator.clipboard.writeText(email);
+        alert('✅ Email copied!');
+    };
+
+    // ===== FETCH INBOX =====
+    async function fetchInbox(email) {
+        if (!email) return;
+        const [login, domain] = email.split('@');
+        const url = `https://www.1secmail.com/api/v1/?action=getMessages&login=${login}&domain=${domain}`;
+
+        try {
+            const response = await fetch(url);
+            const messages = await response.json();
+            inboxMessages = Array.isArray(messages) ? messages : [];
+
+            const container = document.getElementById('inboxList');
+            if (inboxMessages.length === 0) {
+                container.innerHTML = '<p style="color:#666;">📭 No messages yet. Share your email!</p>';
+                return;
+            }
+
+            container.innerHTML = inboxMessages.map((msg, i) => `
+                <div class="inbox-item" onclick="openMessage(${i})">
+                    <span class="subject">${msg.subject || '(No Subject)'}</span>
+                    <span class="date">${new Date(msg.date).toLocaleString()}</span>
+                    <div class="from">${msg.from}</div>
+                </div>
+            `).join('');
+        } catch(e) {
+            document.getElementById('inboxList').innerHTML = '<p style="color:#ff0040;">⚠️ Failed to load inbox.</p>';
+        }
+    }
+
+    window.refreshInbox = function() {
+        fetchInbox(currentEmail);
+    };
+
+    // ===== OPEN MESSAGE =====
+    window.openMessage = async function(index) {
+        const msg = inboxMessages[index];
+        if (!msg) return;
+
+        document.getElementById('messageDetail').style.display = 'block';
+        document.getElementById('msgSubject').textContent = msg.subject || '(No Subject)';
+        document.getElementById('msgFrom').textContent = msg.from;
+        document.getElementById('msgDate').textContent = new Date(msg.date).toLocaleString();
+        document.getElementById('msgBody').innerHTML = '⏳ Loading...';
+
+        const [login, domain] = currentEmail.split('@');
+        const url = `https://www.1secmail.com/api/v1/?action=readMessage&login=${login}&domain=${domain}&id=${msg.id}`;
+
+        try {
+            const res = await fetch(url);
+            const data = await res.json();
+            document.getElementById('msgBody').innerHTML = data.textBody ? data.textBody.replace(/\n/g, '<br>') : data.htmlBody || 'No content available.';
+        } catch(e) {
+            document.getElementById('msgBody').innerHTML = '⚠️ Failed to load message content.';
+        }
+    };
+
+    window.closeMessage = function() {
+        document.getElementById('messageDetail').style.display = 'none';
+    };
+
+    // ===== STATUS =====
+    function showStatus(id, msg, type) {
+        const el = document.getElementById(id);
+        el.textContent = msg;
+        el.className = `status-msg ${type}`;
+        setTimeout(() => { el.className = 'status-msg'; }, 5000);
+    }
+
+    // ===== RESTORE SESSION =====
+    const saved = localStorage.getItem('nexus_user');
+    if (saved) {
+        try {
+            const data = JSON.parse(saved);
+            currentUser = data.name;
+            currentEmail = data.email;
+            document.getElementById('registerCard').style.display = 'none';
+            document.getElementById('emailCard').style.display = 'block';
+            document.getElementById('inboxCard').style.display = 'block';
+            document.getElementById('emailInput').value = currentEmail;
+            fetchInbox(currentEmail);
+            refreshInterval = setInterval(() => fetchInbox(currentEmail), 15000);
+        } catch(e) {}
+    }
+</script>
+</body>
+</html>
